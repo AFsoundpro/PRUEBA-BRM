@@ -1,0 +1,127 @@
+<style>
+/* Body */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Contenedor centrado */
+.register-container {
+  max-width: 450px;
+  margin: 80px auto;
+  background-color: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Título */
+.register-container h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+/* Formulario */
+#registerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Inputs y select */
+#registerForm input,
+#registerForm select {
+  padding: 10px 15px;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#registerForm input:focus,
+#registerForm select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Botón */
+#registerForm button {
+  padding: 12px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#registerForm button:hover {
+  background-color: #2563eb;
+}
+
+/* Link para login */
+.register-container p {
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+.register-container p a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.register-container p a:hover {
+  color: #2563eb;
+}
+</style>
+
+<div class="register-container">
+  <h1>Registro de Usuario</h1>
+
+  <form id="registerForm">
+    <input type="text" name="name" placeholder="Nombre completo" required>
+    <input type="email" name="email" placeholder="Correo electrónico" required>
+    <input type="password" name="password" placeholder="Contraseña (mín. 6 caracteres)" minlength="6" required>
+    
+    <select name="role">
+      <option value="CLIENT">Cliente</option>
+      <option value="ADMIN">Administrador</option>
+    </select>
+    
+    <button type="submit">Registrar</button>
+  </form>
+
+  <p>¿Ya tienes cuenta? <a href="/login">Iniciar sesión</a></p>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target));
+
+  const response = await fetch('/api/auth/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+
+  if (response.ok) {
+    alert('Usuario registrado correctamente');
+    localStorage.setItem('token', result.token);
+    window.location.href = '/inventario';
+  } else {
+    alert('Error: ' + (result.message || 'Datos inválidos'));
+  }
+});
+</script>

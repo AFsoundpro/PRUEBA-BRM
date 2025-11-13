@@ -1,0 +1,105 @@
+<style>
+/* =============================
+   Reset body y fuente
+   ============================= */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Contenedor principal de productos */
+.products-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 25px 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+/* Título principal */
+.products-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  color: #1e293b;
+}
+
+/* Tabla de productos */
+.products-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+/* Encabezado de tabla */
+.products-container th {
+  background-color: #3b82f6;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Celdas */
+.products-container td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Alternar colores de filas */
+.products-container tr:nth-child(even) td {
+  background-color: #f1f5f9;
+}
+
+/* Hover sobre filas */
+.products-container tr:hover td {
+  background-color: #e0f2fe;
+}
+
+/* Precio destacado */
+.products-container td:last-child {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+/* Responsive: scroll horizontal en pantallas pequeñas */
+@media (max-width: 700px) {
+  .products-container table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+</style>
+
+<div class="products-container">
+  <h1>{{title}}</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Lote</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each products}}
+      <tr>
+        <td>{{id}}</td>
+        <td>{{name}}</td>
+        <td>{{batchNumber}}</td>
+        <td>{{quantity}}</td>
+        <td>${{price}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

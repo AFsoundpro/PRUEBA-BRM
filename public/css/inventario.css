@@ -1,0 +1,290 @@
+/* ================================
+   Diseño moderno completo para inventario.hbs
+   ================================ */
+
+/* Reset básico */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Contenedores principales */
+main, section {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Encabezados */
+h1, h2 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* ================================
+   Tabla de productos y carrito
+   ================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 15px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #1e3a8a;
+  color: white;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+
+td {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 10px 12px;
+}
+
+tr:hover {
+  background-color: #f1f5fe;
+  transition: background 0.2s;
+}
+
+/* Botones */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* Botones según función */
+button.add-to-cart {
+  background-color: #28a745;
+  color: #fff;
+}
+
+button.add-to-cart:hover {
+  background-color: #1f7c33;
+}
+
+button.edit-btn {
+  background-color: #ffc107;
+  color: #fff;
+}
+
+button.edit-btn:hover {
+  background-color: #e0a800;
+}
+
+button.delete-btn {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+button.delete-btn:hover {
+  background-color: #b02a37;
+}
+
+/* Sección usuario */
+#user-info {
+  background: #e8eef6;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Carrito y historial */
+#cart-section, #history-section, #add-product-section {
+  margin-top: 30px;
+}
+
+#cart-section h2, #history-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cart-total {
+  font-weight: bold;
+  color: #28a745;
+}
+
+/* ================================
+   Formulario moderno — ACTUALIZADO Y CENTRADO
+   ================================ */
+
+/* ================================
+   Formulario ADMIN moderno y compacto
+   ================================ */
+#add-product-section {
+  width: 450px;               /* ancho fijo */
+  margin: 50px auto;          /* centrado horizontal */
+  padding: 20px;              /* padding interno respetado */
+  background: #fdfdfd;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;    /* centra verticalmente contenido si hay espacio extra */
+  align-items: center;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Título */
+#add-product-section h2 {
+  font-size: 18px;
+  color: #1e3a8a;
+  margin: 0 0 15px 0;        /* margen inferior respetado */
+  text-align: center;
+}
+
+/* Formulario compacto y centrado */
+#addProductForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;               /* espacio limpio entre inputs */
+    width: 100%;             /* ocupa el ancho disponible */
+    max-width: 300px;        /* nunca será más ancho que esto */
+    margin: 0 auto;          /* centra el form dentro del section */
+    box-sizing: border-box;  /* respeta padding del padre */
+}
+
+/* Labels */
+#addProductForm label {
+  font-size: 13px;
+  color: #253d71;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+/* Inputs compactos */
+#addProductForm input,
+#addProductForm select {
+    width: 100%;
+    padding: 8px;
+    height: 32px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #b0bec5;
+    background-color: #f8fafc;
+    box-sizing: border-box;  /* evita que crezcan por padding o borde */
+}
+
+
+/* Focus */
+#addProductForm input:focus,
+#addProductForm select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59,130,246,0.25);
+}
+
+/* Botón */
+#addProductForm button {
+    width: 100%;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: #1e3a8a;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#addProductForm button:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  #add-product-section {
+    width: 90%;
+    padding: 15px;
+  }
+}
+
+
+/* ================================
+   Historial de compras
+   ================================ */
+#tabla-historial th {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+#tabla-historial td button {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+#tabla-historial td button:hover {
+  background-color: #0e7b8d;
+}
+
+/* ================================
+   Responsive
+   ================================ */
+
+@media (max-width: 768px) {
+  
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  th {
+    display: none;
+  }
+
+  td {
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+    border: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  td::before {
+    position: absolute;
+    left: 10px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+    text-align: left;
+    content: attr(data-label);
+  }
+
+  #user-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #add-product-section {
+    max-width: 90%;
+  }
+}

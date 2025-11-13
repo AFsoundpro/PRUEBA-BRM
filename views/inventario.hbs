@@ -1,0 +1,248 @@
+<h1>{{title}}</h1>
+
+<link rel="stylesheet" href="/css/inventario.css">
+
+<div id="user-info" style="margin-bottom: 20px;"></div>
+
+<section>
+    <h2>Lista de Productos</h2>
+    <table border="1" cellpadding="6" id="product-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Lote</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<!-- Carrito -->
+<section id="cart-section" style="display:none; margin-top: 30px;">
+    <h2>🛒 Carrito</h2>
+    <table border="1" cellpadding="6" id="cart-table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <p><strong>Total:</strong> $<span id="cart-total">0</span></p>
+    <button id="checkout-btn">Finalizar Compra</button>
+</section>
+
+<!-- Historial de compras (solo CLIENTE) -->
+<section id="history-section" style="display:none; margin-top:40px;">
+    <h2>🕒 Historial de compras</h2>
+    <button id="ver-historial-btn">Ver historial</button>
+
+    <table id="tabla-historial" border="1" cellpadding="6" style="margin-top:10px; display:none;">
+        <thead>
+            <tr>
+                <th>ID Compra</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<!-- Formulario para ADMIN -->
+<section id="add-product-section" style="display:none; margin-top:40px;">
+    <h2>Registrar nuevo producto</h2>
+    <form id="addProductForm">
+        <label>Número de lote:</label>
+        <input type="text" name="batchNumber" required>
+
+        <label>Nombre:</label>
+        <input type="text" name="name" required>
+
+        <label>Precio:</label>
+        <input type="number" name="price" required>
+
+        <label>Cantidad disponible:</label>
+        <input type="number" name="quantity" required>
+
+        <label>Fecha de ingreso:</label>
+        <input type="date" name="entryDate" required>
+
+        <button type="submit">Registrar producto</button>
+    </form>
+</section>
+
+<script>
+const token = localStorage.getItem('token');
+const headers = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+const cart = [];
+let userRole = '';
+
+async function loadUser() {
+    const res = await fetch('/api/auth/me', { headers });
+    const user = await res.json();
+    userRole = user.role;
+
+    document.getElementById('user-info').innerHTML = `
+        <p><strong>Usuario:</strong> ${user.name} (${user.role})</p>
+    `;
+
+    if (user.role === 'ADMIN') {
+        document.getElementById('add-product-section').style.display = 'block';
+        const btn = document.createElement('button');
+        btn.textContent = 'Ver compras de clientes';
+        btn.addEventListener('click', () => {
+            window.location.href = '/compras-admin';
+        });
+        document.getElementById('user-info').appendChild(btn);
+    } else if (user.role === 'CLIENT') {
+        document.getElementById('cart-section').style.display = 'block';
+        document.getElementById('history-section').style.display = 'block';
+    }
+}
+
+async function loadProducts() {
+    const res = await fetch('/api/products', { headers });
+    const data = await res.json();
+    const tbody = document.querySelector('#product-table tbody');
+    tbody.innerHTML = '';
+
+    data.forEach(p => {
+        let actionButtons = '';
+        if (userRole === 'ADMIN') {
+            actionButtons = `
+                <button class="edit-btn" data-id="${p.id}">Editar</button>
+                <button class="delete-btn" data-id="${p.id}">Eliminar</button>
+            `;
+        } else if (userRole === 'CLIENT') {
+            actionButtons = `
+                <button data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">Agregar al carrito</button>
+            `;
+        }
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${p.id}</td>
+            <td>${p.name}</td>
+            <td>${p.batchNumber}</td>
+            <td>${p.quantity}</td>
+            <td>$${p.price}</td>
+            <td>${actionButtons}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+document.addEventListener('click', async (e) => {
+    // ADMIN
+    if (e.target.matches('.delete-btn')) {
+        const id = e.target.dataset.id;
+        if (confirm('¿Seguro que quieres eliminar este producto?')) {
+            const res = await fetch(`/api/admin/products/${id}`, { method: 'DELETE', headers });
+            if (res.ok) { alert('Producto eliminado'); loadProducts(); } 
+            else alert('Error al eliminar producto');
+        }
+    } else if (e.target.matches('.edit-btn')) {
+        window.location.href = `/backoffice/editar-producto/${e.target.dataset.id}`;
+    }
+
+    // CLIENT
+    else if (userRole === 'CLIENT' && e.target.matches('button[data-id]')) {
+        const id = e.target.dataset.id;
+        const name = e.target.dataset.name;
+        const price = parseFloat(e.target.dataset.price);
+
+        const existing = cart.find(p => p.id === id);
+        if (existing) existing.quantity += 1;
+        else cart.push({ id, name, price, quantity: 1 });
+
+        renderCart();
+    }
+});
+
+function renderCart() {
+    const tbody = document.querySelector('#cart-table tbody');
+    const total = cart.reduce((acc, i) => acc + i.price * i.quantity, 0);
+    tbody.innerHTML = '';
+    cart.forEach(i => {
+        tbody.insertAdjacentHTML('beforeend', `
+            <tr>
+                <td>${i.name}</td>
+                <td>${i.quantity}</td>
+                <td>$${i.price}</td>
+                <td>$${i.price * i.quantity}</td>
+            </tr>
+        `);
+    });
+    document.getElementById('cart-total').textContent = total;
+}
+
+document.getElementById('checkout-btn').addEventListener('click', async () => {
+    if (cart.length === 0) return alert('El carrito está vacío');
+    const items = cart.map(p => ({ productId: p.id, quantity: p.quantity }));
+    const res = await fetch('/api/client/purchases', { method: 'POST', headers, body: JSON.stringify({ items }) });
+    const data = await res.json();
+
+    if (res.ok) {
+        alert('Compra realizada con éxito');
+        cart.length = 0;
+        renderCart();
+        window.location.href = `/factura/${data.id}`;
+    } else {
+        alert('Error al procesar la compra: ' + (data.message || ''));
+    }
+});
+
+// Registrar producto (solo ADMIN)
+document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = Object.fromEntries(new FormData(e.target));
+    const res = await fetch('/api/admin/products', { method: 'POST', headers, body: JSON.stringify(formData) });
+    const data = await res.json();
+
+    if (res.ok) { alert('Producto agregado correctamente'); e.target.reset(); loadProducts(); } 
+    else alert('Error al agregar producto: ' + (data.message || ''));
+});
+
+// Historial CLIENTE
+document.getElementById('ver-historial-btn').addEventListener('click', async () => {
+    const tablaHistorial = document.getElementById('tabla-historial');
+    const tbodyHistorial = tablaHistorial.querySelector('tbody');
+    const res = await fetch('/api/client/purchases/history', { headers });
+    const data = await res.json();
+
+    tbodyHistorial.innerHTML = '';
+    if (!res.ok || data.length === 0) tbodyHistorial.innerHTML = '<tr><td colspan="4">No hay compras registradas</td></tr>';
+    else data.forEach(p => {
+        tbodyHistorial.insertAdjacentHTML('beforeend', `
+            <tr>
+                <td>${p.id}</td>
+                <td>${new Date(p.date).toLocaleString()}</td>
+                <td>$${p.totalPrice}</td>
+                <td><button class="ver-factura-btn" data-id="${p.id}">Ver factura</button></td>
+            </tr>
+        `);
+    });
+    tablaHistorial.style.display = 'table';
+
+    document.querySelectorAll('.ver-factura-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            window.location.href = '/factura/' + e.target.dataset.id;
+        });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+    if (!token) { alert('Debes iniciar sesión primero'); window.location.href = '/login'; return; }
+    await loadUser();
+    await loadProducts();
+});
+</script>

@@ -1,0 +1,102 @@
+<style>
+/* Navbar base */
+nav {
+  background-color: #1e293b;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Nombre de la app a la izquierda */
+nav .app-name {
+  color: #f1f5f9;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Lista de enlaces a la derecha */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Cada item */
+nav ul li {
+  margin-left: 20px;
+}
+
+/* Links */
+nav ul li a {
+  text-decoration: none;
+  color: #f1f5f9;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+  background-color: #334155;
+}
+
+/* Botón logout */
+#logout-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+#logout-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* Ocultar elementos por defecto */
+#logout-li, #inicio-li, #inventario-li, #productos-li {
+  display: none;
+}
+</style>
+
+<nav>
+  <div class="app-name">Mi Inventario App</div>
+  <ul>
+    <li id="inicio-li"><a href="/">Inicio</a></li>
+    <li id="inventario-li"><a href="/inventario">Inventario</a></li>
+    <li id="productos-li"><a href="/productos">Productos</a></li>
+    <li id="logout-li">
+      <button id="logout-btn">Cerrar Sesión</button>
+    </li>
+  </ul>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const token = localStorage.getItem('token');
+
+  if (token) {
+    // Mostrar enlaces cuando hay token
+    document.getElementById('logout-li').style.display = 'inline-block';
+    document.getElementById('inventario-li').style.display = 'inline-block';
+    document.getElementById('productos-li').style.display = 'inline-block';
+    // Ocultar Inicio
+    document.getElementById('inicio-li').style.display = 'none';
+  } else {
+    // Usuario no logueado: solo mostrar Inicio
+    document.getElementById('inicio-li').style.display = 'inline-block';
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    localStorage.removeItem('token');
+    window.location.href = '/login';
+  });
+});
+</script>

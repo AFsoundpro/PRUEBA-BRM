@@ -1,0 +1,110 @@
+{"level":"info","message":"Server running on port 3000","timestamp":"2025-11-12T22:51:45.173Z"}
+{"level":"info","message":"Server running on port 3005","timestamp":"2025-11-12T23:10:37.003Z"}
+{"level":"info","message":"Server running on port undefined","timestamp":"2025-11-12T23:21:16.890Z"}
+{"level":"info","message":"Server running on port 3000","timestamp":"2025-11-12T23:22:24.097Z"}
+{"level":"info","message":"Server running on port 3000","timestamp":"2025-11-12T23:22:46.268Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-12T23:37:09.509Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-12T23:37:10.321Z"}
+{"level":"info","message":"New purchase created","purchaseId":1,"timestamp":"2025-11-13T02:41:45.346Z","totalPrice":7500,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T03:15:07.290Z"}
+{"level":"error","message":"❌ Failed to start server SQLITE_CONSTRAINT: FOREIGN KEY constraint failed","name":"SequelizeForeignKeyConstraintError","original":{"code":"SQLITE_CONSTRAINT","errno":19,"sql":"DROP TABLE `Purchases`;"},"parameters":{},"parent":{"code":"SQLITE_CONSTRAINT","errno":19,"sql":"DROP TABLE `Purchases`;"},"sql":"DROP TABLE `Purchases`;","stack":"Error\n    at Database.<anonymous> (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query.js:185:27)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query.js:183:50\n    at new Promise (<anonymous>)\n    at Query.run (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query.js:183:12)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\sequelize.js:315:28\n    at async SQLiteQueryInterface.changeColumn (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query-interface.js:43:7)\n    at async Purchase.sync (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:984:11)\n    at async Sequelize.sync (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\sequelize.js:377:9)\n    at async C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\app.js:105:5","timestamp":"2025-11-13T03:15:08.087Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T03:20:44.821Z"}
+{"errors":[{"instance":null,"message":"id must be unique","origin":"DB","path":"id","type":"unique violation","validatorArgs":[],"validatorKey":"not_unique","validatorName":null,"value":null}],"fields":["id"],"level":"error","message":"❌ Failed to start server Validation error","name":"SequelizeUniqueConstraintError","original":{"code":"SQLITE_CONSTRAINT","errno":19,"sql":"INSERT INTO `Purchases_backup` SELECT `id`, `totalPrice`, `date`, `createdAt`, `updatedAt`, `userId` FROM `Purchases`;"},"parent":{"code":"SQLITE_CONSTRAINT","errno":19,"sql":"INSERT INTO `Purchases_backup` SELECT `id`, `totalPrice`, `date`, `createdAt`, `updatedAt`, `userId` FROM `Purchases`;"},"sql":"INSERT INTO `Purchases_backup` SELECT `id`, `totalPrice`, `date`, `createdAt`, `updatedAt`, `userId` FROM `Purchases`;","stack":"Error\n    at Database.<anonymous> (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query.js:185:27)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query.js:183:50\n    at new Promise (<anonymous>)\n    at Query.run (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query.js:183:12)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\sequelize.js:315:28\n    at async SQLiteQueryInterface.changeColumn (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\sqlite\\query-interface.js:43:7)\n    at async Purchase.sync (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:984:11)\n    at async Sequelize.sync (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\sequelize.js:377:9)\n    at async C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\app.js:107:9","timestamp":"2025-11-13T03:20:45.593Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T03:23:20.882Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T03:23:20.958Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T03:44:10.848Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T03:44:11.726Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:04:18.975Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:04:19.850Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:17:04.248Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:17:05.187Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:26:23.124Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:26:24.340Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:37:20.379Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:37:21.355Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:45:09.405Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:45:10.850Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:49:19.961Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:49:21.205Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:50:14.663Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:50:15.772Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T04:55:26.037Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T04:55:27.220Z"}
+{"level":"info","message":"New purchase created","purchaseId":1,"timestamp":"2025-11-13T05:00:50.003Z","totalPrice":500,"userId":2}
+{"level":"info","message":"New purchase created","purchaseId":2,"timestamp":"2025-11-13T05:01:48.748Z","totalPrice":500,"userId":2}
+{"level":"info","message":"New purchase created","purchaseId":3,"timestamp":"2025-11-13T05:23:53.033Z","totalPrice":3000,"userId":2}
+{"level":"info","message":"New purchase created","purchaseId":4,"timestamp":"2025-11-13T05:43:09.730Z","totalPrice":200,"userId":2}
+{"level":"error","message":"Error: Association with alias \"items\" does not exist on Purchase\n    at Purchase._transformStringAssociation (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:275:15)\n    at Purchase._conformInclude (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:300:38)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:270:61\n    at Array.map (<anonymous>)\n    at Purchase._conformIncludes (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:270:39)\n    at Purchase._baseMerge (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:622:10)\n    at Purchase._defaultsOptions (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:656:17)\n    at Purchase._injectScope (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:2053:10)\n    at Purchase.findAll (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1111:10)\n    at Purchase.findOne (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1240:23)","timestamp":"2025-11-13T05:43:11.746Z"}
+{"level":"info","message":"New purchase created","purchaseId":5,"timestamp":"2025-11-13T05:46:01.368Z","totalPrice":200,"userId":2}
+{"level":"error","message":"Error: Association with alias \"items\" does not exist on Purchase\n    at Purchase._transformStringAssociation (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:275:15)\n    at Purchase._conformInclude (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:300:38)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:270:61\n    at Array.map (<anonymous>)\n    at Purchase._conformIncludes (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:270:39)\n    at Purchase._baseMerge (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:622:10)\n    at Purchase._defaultsOptions (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:656:17)\n    at Purchase._injectScope (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:2053:10)\n    at Purchase.findAll (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1111:10)\n    at Purchase.findOne (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1240:23)","timestamp":"2025-11-13T05:46:04.198Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T05:52:11.486Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T05:52:12.580Z"}
+{"error":"PurchaseItem is associated to Purchase using an alias. You must use the 'as' keyword to specify the alias within your include statement.","level":"error","message":"Error creating purchase","timestamp":"2025-11-13T05:52:51.247Z"}
+{"level":"error","message":"SequelizeEagerLoadingError: PurchaseItem is associated to Purchase using an alias. You must use the 'as' keyword to specify the alias within your include statement.\n    at Purchase._getIncludedAssociation (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:576:13)\n    at Purchase._validateIncludedElement (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:502:53)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:421:37\n    at Array.map (<anonymous>)\n    at Purchase._validateIncludedElements (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:417:39)\n    at Purchase.findAll (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1124:12)\n    at async Purchase.findOne (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1240:12)\n    at async Purchase.findByPk (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\model.js:1221:12)\n    at async C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\routes\\client-purchases.js:114:23","timestamp":"2025-11-13T05:52:51.249Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T05:55:28.781Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T05:55:29.911Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T05:56:55.740Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T05:56:56.876Z"}
+{"level":"info","message":"New purchase created","purchaseId":7,"timestamp":"2025-11-13T05:58:30.457Z","totalPrice":800,"userId":2}
+{"level":"error","message":"ReferenceError: PurchaseItem is not defined\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\app.js:77:18\n    at Layer.handle [as handle_request] (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at next (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\route.js:149:13)\n    at Route.dispatch (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\route.js:119:3)\n    at Layer.handle [as handle_request] (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\index.js:284:15\n    at param (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\index.js:365:14)\n    at param (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\index.js:376:14)\n    at Function.process_params (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\index.js:421:3)\n    at next (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express\\lib\\router\\index.js:280:10)","timestamp":"2025-11-13T05:58:32.383Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T06:00:42.157Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T06:00:43.374Z"}
+{"level":"info","message":"New purchase created","purchaseId":8,"timestamp":"2025-11-13T06:01:24.988Z","totalPrice":1600,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T06:51:21.543Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T06:51:22.614Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:01:06.768Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:01:08.159Z"}
+{"level":"info","message":"New purchase created","purchaseId":9,"timestamp":"2025-11-13T07:22:05.724Z","totalPrice":2400,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:24:47.167Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:24:48.673Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:25:30.258Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:25:31.360Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:27:05.650Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:27:06.750Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:33:00.019Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:33:01.245Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:37:41.488Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:37:42.642Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:41:12.428Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:41:13.799Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:43:53.887Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:43:55.185Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:47:27.541Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:47:28.891Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:48:31.329Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:48:32.455Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:48:50.768Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:48:51.929Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:55:35.975Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:55:37.354Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:57:48.808Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:57:50.015Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:58:00.951Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:58:02.349Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:58:34.033Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:58:35.153Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T07:59:22.129Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T07:59:23.258Z"}
+{"level":"info","message":"New purchase created","purchaseId":10,"timestamp":"2025-11-13T08:02:07.635Z","totalPrice":700,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T08:03:48.078Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T08:03:49.197Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T08:04:18.694Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T08:04:19.814Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T08:08:26.919Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T08:08:28.032Z"}
+{"level":"info","message":"New purchase created","purchaseId":11,"timestamp":"2025-11-13T08:29:57.013Z","totalPrice":1400,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T16:22:28.647Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T16:22:29.704Z"}
+{"level":"info","message":"New purchase created","purchaseId":12,"timestamp":"2025-11-13T18:31:56.960Z","totalPrice":900,"userId":2}
+{"level":"info","message":"New purchase created","purchaseId":13,"timestamp":"2025-11-13T20:38:56.792Z","totalPrice":1400,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T20:50:21.295Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T20:50:22.625Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T21:07:46.647Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T21:07:47.779Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T21:20:22.025Z"}
+{"level":"error","message":"❌ Failed to start server error de sintaxis en o cerca de «PRAGMA»","name":"SequelizeDatabaseError","original":{"code":"42601","file":"scan.l","length":104,"line":"1248","name":"error","position":"1","routine":"scanner_yyerror","severity":"ERROR","sql":"PRAGMA foreign_keys = OFF;"},"parameters":{},"parent":{"code":"42601","file":"scan.l","length":104,"line":"1248","name":"error","position":"1","routine":"scanner_yyerror","severity":"ERROR","sql":"PRAGMA foreign_keys = OFF;"},"sql":"PRAGMA foreign_keys = OFF;","stack":"Error\n    at Query.run (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\dialects\\postgres\\query.js:50:25)\n    at C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\sequelize\\lib\\sequelize.js:315:28\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\app.js:137:9","timestamp":"2025-11-13T21:20:22.035Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T21:25:33.929Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T21:25:34.089Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T21:38:54.140Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T21:38:54.479Z"}
+{"level":"info","message":"New purchase created","purchaseId":1,"timestamp":"2025-11-13T21:46:34.981Z","totalPrice":1000,"userId":2}

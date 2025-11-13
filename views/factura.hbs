@@ -1,0 +1,179 @@
+<style>
+/* =============================
+   Reset body y fuente
+   ============================= */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Contenedor principal de factura */
+#factura-container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Título principal */
+h1 {
+  text-align: center;
+  color: #3b82f6;
+  margin: 20px 0;
+  font-size: 2rem;
+}
+
+/* Información de cliente y fecha */
+#factura-container p {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+/* Tabla de productos */
+#tabla-productos {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Encabezado de tabla */
+#tabla-productos th {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 600;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Celdas de tabla */
+#tabla-productos td {
+  padding: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Alternar colores de filas */
+#tabla-productos tr:nth-child(even) td {
+  background-color: #f1f5f9;
+}
+
+/* Hover sobre filas */
+#tabla-productos tr:hover td {
+  background-color: #e0f2fe;
+}
+
+/* Total destacado */
+h2 {
+  text-align: right;
+  color: #2563eb;
+  margin-top: 15px;
+  margin-bottom: 0;
+  font-size: 1.5rem;
+}
+
+/* Botón Volver */
+#volver-btn {
+  display: block;
+  margin: 25px auto 40px auto;
+  padding: 10px 25px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#volver-btn:hover {
+  background-color: #2563eb;
+}
+
+/* Responsive: scroll horizontal en pantallas pequeñas */
+@media (max-width: 700px) {
+  #tabla-productos {
+    display: block;
+    overflow-x: auto;
+  }
+}
+</style>
+
+<h1>🧾 Factura de Compra</h1>
+
+<div id="factura-container">
+  <p><strong>Cliente:</strong> <span id="cliente"></span></p>
+  <p><strong>Fecha:</strong> <span id="fecha"></span></p>
+  <p><strong>ID de compra:</strong> <span id="compra-id"></span></p>
+
+  <h3>Productos comprados:</h3>
+  <table id="tabla-productos">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio unitario</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Total: $<span id="total"></span></h2>
+</div>
+
+<button id="volver-btn">⬅ Volver al inventario</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    alert('Debes iniciar sesión para ver la factura.');
+    window.location.href = '/login';
+    return;
+  }
+
+  const headers = { 'Authorization': 'Bearer ' + token };
+
+  const compraId = window.location.pathname.split('/').pop();
+  document.getElementById('compra-id').textContent = compraId;
+
+  try {
+    const res = await fetch('/api/client/purchases/' + compraId, { headers });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.message || 'Error al cargar factura');
+
+    document.getElementById('cliente').textContent = `${data.user.name} (${data.user.email})`;
+    document.getElementById('fecha').textContent = new Date(data.date).toLocaleString();
+
+    const tbody = document.querySelector('#tabla-productos tbody');
+    data.items.forEach(i => {
+      tbody.insertAdjacentHTML('beforeend', `
+        <tr>
+          <td>${i.product.name}</td>
+          <td>${i.quantity}</td>
+          <td>$${i.priceAtPurchase}</td>
+          <td>$${i.priceAtPurchase * i.quantity}</td>
+        </tr>
+      `);
+    });
+
+    document.getElementById('total').textContent = data.totalPrice;
+
+  } catch (err) {
+    alert('Error al cargar factura: ' + err.message);
+  }
+
+  document.getElementById('volver-btn').addEventListener('click', () => {
+    window.location.href = '/inventario';
+  });
+});
+</script>

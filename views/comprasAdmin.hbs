@@ -1,0 +1,188 @@
+<style>
+  /* Reset suave */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #e2e8f0;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Contenedor principal */
+  .admin-purchases-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+
+  /* Títulos */
+  .admin-purchases-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1e293b;
+    margin-bottom: 25px;
+  }
+
+  .admin-purchases-container h2 {
+    color: #1d4ed8;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  /* Tabla */
+  .admin-purchases-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* Encabezados */
+  .admin-purchases-container th {
+    background-color: #3b82f6;
+    color: white;
+    font-weight: 600;
+    padding: 13px;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  /* Celdas */
+  .admin-purchases-container td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    font-size: 0.93rem;
+  }
+
+  /* Alternancia */
+  .admin-purchases-container tr:nth-child(even) td {
+    background-color: #f1f5f9;
+  }
+
+  /* Hover */
+  .admin-purchases-container tr:hover td {
+    background-color: #e0f2fe;
+  }
+
+  /* Productos dentro de la celda */
+  .producto-item {
+    margin-bottom: 6px;
+  }
+
+  /* Total */
+  td.total {
+    font-weight: 600;
+    color: #2563eb;
+  }
+
+  /* Botón Volver */
+  #volver-btn {
+    display: block;
+    margin: 30px auto 0 auto;
+    padding: 12px 24px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #volver-btn:hover {
+    background-color: #2563eb;
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .admin-purchases-container table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+</style>
+
+<div class="admin-purchases-container">
+  <h1>{{title}}</h1>
+
+  <section>
+    <h2>🛍️ Compras realizadas por los clientes</h2>
+
+    <table id="purchases-table">
+      <thead>
+        <tr>
+          <th>ID Compra</th>
+          <th>Fecha</th>
+          <th>Cliente</th>
+          <th>Productos</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <button id="volver-btn">⬅ Volver al Inventario</button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    alert('Debes iniciar sesión como administrador.');
+    window.location.href = '/login';
+    return;
+  }
+
+  const headers = { 'Authorization': 'Bearer ' + token };
+  const tableBody = document.querySelector('#purchases-table tbody');
+
+  try {
+    const res = await fetch('/api/admin/purchases', { headers });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.message || 'Error al cargar las compras');
+
+    if (!data.purchases || data.purchases.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="5" style="text-align:center;">No hay compras registradas.</td>
+        </tr>`;
+      return;
+    }
+
+    data.purchases.forEach(purchase => {
+      const productosHTML = purchase.items.map(i => `
+        <div class="producto-item">
+          <strong>${i.product?.name || 'Producto eliminado'}</strong>
+          x ${i.quantity}
+          — $${i.priceAtPurchase * i.quantity}
+        </div>
+      `).join('');
+
+      const row = `
+        <tr>
+          <td>${purchase.id}</td>
+          <td>${new Date(purchase.date).toLocaleString()}</td>
+          <td>${purchase.user ? `${purchase.user.name} (${purchase.user.email})` : '—'}</td>
+          <td>${productosHTML}</td>
+          <td class="total">$${purchase.totalPrice}</td>
+        </tr>
+      `;
+
+      tableBody.insertAdjacentHTML('beforeend', row);
+    });
+  } catch (err) {
+    alert('Error al cargar las compras: ' + err.message);
+  }
+
+  document.getElementById('volver-btn').addEventListener('click', () => {
+    window.location.href = '/inventario';
+  });
+});
+</script>
