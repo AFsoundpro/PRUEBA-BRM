@@ -1,0 +1,13 @@
+{
+  "name": "Inventario API",
+  "version": "1.0.0",
+  "description": "Documentación de la API del sistema de inventario",
+  "title": "Inventario API Docs",
+  "url": "http://localhost:3000",
+  "sampleUrl": "http://localhost:3000",
+  "dest": "apidoc/",
+  "header": {
+    "title": "Información General",
+    "filename": "docs/header.md"
+  }
+}

@@ -1,0 +1,45 @@
+<style>
+  .main-footer {
+    margin-top: 50px;
+    background: #1e293b; /* Slate-800 */
+    color: #f1f5f9;       /* Slate-100 */
+    padding: 25px 0;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .footer-content p {
+    margin: 0;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .footer-links li a {
+    color: #93c5fd;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links li a:hover {
+    color: #3b82f6;
+  }
+</style>
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <p>&copy; {{year}} Inventario App — Todos los derechos reservados.</p>
+
+    <ul class="footer-links">
+      <li><a href="/terminos">Términos y Condiciones</a></li>
+      <li><a href="/privacidad">Política de Privacidad</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,5 +1,5 @@
 <style>
-/* Body con fondo pero sin centrar todo */
+/* Body con fondo limpio */
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -7,15 +7,39 @@ body {
   color: #1e293b;
 }
 
-/* Contenedor principal centrado */
+/* Contenedor principal */
 .home-container {
   max-width: 600px;
-  margin: 80px auto; /* centrado horizontal y separacion superior */
+  margin: 80px auto;
   text-align: center;
   background-color: white;
   padding: 40px 60px;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo */
+.home-logo {
+  width: 140px;
+  margin-bottom: 25px;
+}
+
+.home-logo {
+  width: 140px;
+  margin-bottom: 25px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 /* Título */
@@ -30,7 +54,7 @@ body {
   margin-bottom: 30px;
 }
 
-/* Lista de enlaces */
+/* Lista */
 .home-container ul {
   list-style: none;
   padding: 0;
@@ -39,7 +63,7 @@ body {
   gap: 20px;
 }
 
-/* Estilo de enlaces como botones */
+/* Botones */
 .home-container ul li a {
   text-decoration: none;
   background-color: #3b82f6;
@@ -56,10 +80,16 @@ body {
 </style>
 
 <div class="home-container">
+
+  <!-- Imagen desde /public/images -->
+  <img src="/images/logo.png" alt="Inventario Logo" class="home-logo">
+
   <h1>Bienvenido al Inventario</h1>
   <p>Selecciona una opción:</p>
+
   <ul>
     <li><a href="/login">Iniciar Sesión</a></li>
     <li><a href="/register">Regístrate</a></li>
   </ul>
+
 </div>

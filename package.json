@@ -5,7 +5,7 @@
     "scripts": {
         "start": "node app.js",
         "dev": "nodemon app.js",
-        "apidoc": "apidoc -i routes -o apidoc"
+        "apidoc": "apidoc -i routes/ -o apidoc/"
     },
     "dependencies": {
         "bcrypt": "^5.1.0",
@@ -23,7 +23,7 @@
         "winston": "^3.9.0"
     },
     "devDependencies": {
-        "apidoc": "^0.50.2",
+        "apidoc": "^0.50.5",
         "nodemon": "^3.0.1"
     }
 }

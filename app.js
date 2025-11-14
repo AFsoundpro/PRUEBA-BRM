@@ -110,7 +110,7 @@ app.get('/compras-admin', (req, res) => {
   res.render('comprasAdmin', { title: 'Compras realizadas por clientes' });
 });
 
-
+app.use('/docs', express.static(path.join(__dirname, 'apidoc')));
 
 // 🚫 404 Not Found
 app.use((req, res) => {

@@ -108,3 +108,21 @@
 {"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T21:38:54.140Z"}
 {"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T21:38:54.479Z"}
 {"level":"info","message":"New purchase created","purchaseId":1,"timestamp":"2025-11-13T21:46:34.981Z","totalPrice":1000,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-13T23:56:54.714Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-13T23:56:55.065Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T00:06:26.145Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T00:06:26.457Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T00:16:42.618Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T00:16:42.899Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T00:17:50.882Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T00:17:51.113Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T00:18:54.443Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T00:18:54.712Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T00:22:17.864Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T00:22:18.112Z"}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T05:21:35.523Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T05:21:35.883Z"}
+{"level":"error","message":"Error: The partial footer could not be found\n    at Object.invokePartial (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\handlebars\\dist\\cjs\\handlebars\\runtime.js:332:11)\n    at Object.invokePartialWrapper [as invokePartial] (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\handlebars\\dist\\cjs\\handlebars\\runtime.js:84:39)\n    at Object.eval [as main] (eval at createFunctionContext (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\handlebars\\dist\\cjs\\handlebars\\compiler\\javascript-compiler.js:262:23), <anonymous>:17:28)\n    at main (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\handlebars\\dist\\cjs\\handlebars\\runtime.js:208:32)\n    at ret (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\handlebars\\dist\\cjs\\handlebars\\runtime.js:212:12)\n    at ret (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\handlebars\\dist\\cjs\\handlebars\\compiler\\compiler.js:519:21)\n    at ExpressHandlebars._renderTemplate (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express-handlebars\\dist\\express-handlebars.js:252:16)\n    at ExpressHandlebars.<anonymous> (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express-handlebars\\dist\\express-handlebars.js:156:31)\n    at Generator.next (<anonymous>)\n    at fulfilled (C:\\Users\\pikis\\Desktop\\prueb-brm-avianca\\node_modules\\express-handlebars\\dist\\express-handlebars.js:10:58)","timestamp":"2025-11-14T06:03:56.971Z"}
+{"level":"info","message":"New purchase created","purchaseId":2,"timestamp":"2025-11-14T06:09:55.235Z","totalPrice":700,"userId":2}
+{"level":"info","message":"✅ Database connection established successfully.","timestamp":"2025-11-14T06:22:43.475Z"}
+{"level":"info","message":"🚀 Server running on port 3000","timestamp":"2025-11-14T06:22:43.870Z"}
